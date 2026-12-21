@@ -1,8 +1,8 @@
 # Смета Атлас для Windows
 
-[Скачать Смета Атлас 0.8.1 для Windows x64](https://raw.githubusercontent.com/debug23win/SmetaAtlas-Updates/main/versions/0.8.1/SmetaAtlas-0.8.1.exe)
+[Скачать Смета Атлас 0.8.2 для Windows x64](https://raw.githubusercontent.com/debug23win/SmetaAtlas-Updates/main/versions/0.8.2/SmetaAtlas-0.8.2.exe)
 
-[Справка](HELP.md) · [История версий](CHANGELOG.md) · [Контрольная сумма](versions/0.8.1/SHA256SUMS)
+[Справка](HELP.md) · [История версий](CHANGELOG.md) · [Контрольная сумма](versions/0.8.2/SHA256SUMS)
 
 Смета Атлас открывает сметы, ведомости объёмов работ, конъюнктурный анализ цен, расчёты ПИР и отдельных затрат. Можно искать позиции, объединять их в группы, проверять связи, формировать ВЭСР и ВОКР и сохранять печатные формы.
 
