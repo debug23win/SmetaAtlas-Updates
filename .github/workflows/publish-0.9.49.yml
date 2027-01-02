@@ -1,0 +1,31 @@
+name: Publish SmetaAtlas 0.9.49
+on:
+  push:
+    branches: [release/windows-0.9.49]
+    paths: ['distribution/0.9.49/READY']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: github.repository == 'debug23win/SmetaAtlas-Updates'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify Windows release
+        working-directory: distribution/0.9.49
+        run: |
+          set -eu
+          cat SmetaAtlas.zip.0* > SmetaAtlas-0.9.49-Windows-x64.zip
+          echo '90dd02b2dd3da3f4aaff3a51610e479a4e3ce90999e9a07d46d368ee437261e7  SmetaAtlas-0.9.49-Windows-x64.zip' | sha256sum --check -
+          unzip -j SmetaAtlas-0.9.49-Windows-x64.zip SmetaAtlas-0.9.49.exe SHA256SUMS
+          echo '08837bc3ad8599d83cc0241032c5bf5c731d1e74a9637a87c02a41478babbb34  SmetaAtlas-0.9.49.exe' | sha256sum --check -
+          sha256sum --check SHA256SUMS
+      - name: Publish verified assets
+        working-directory: distribution/0.9.49
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.9.49 SmetaAtlas-0.9.49.exe SmetaAtlas-0.9.49-Windows-x64.zip SHA256SUMS --repo debug23win/SmetaAtlas-Updates --target main --title 'Смета Атлас 0.9.49 для Windows x64' --notes-file NOTES.md
